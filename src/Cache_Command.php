@@ -121,6 +121,8 @@ class Cache_Command extends WP_CLI_Command {
 			$discovers = array( null, '1', '0' );
 		}
 
+		// Incorrect docblock in WordPress core, wp_embed_defaults() returns an array with 'width' and 'height' keys.
+		// @phpstan-ignore argument.type
 		$attr = wp_parse_args( $oembed_args, wp_embed_defaults( $url ) );
 
 		foreach ( $discovers as $discover ) {
