@@ -147,7 +147,7 @@ class Fetch_Command extends WP_CLI_Command {
 			$data = apply_filters( 'pre_oembed_result', null, $url, $oembed_args );
 
 			if ( null === $data ) {
-				$provider = $oembed->get_provider( $url, $oembed_args );
+				$provider = $oembed->get_provider( $url, array( 'discover' => $discover ) );
 
 				if ( ! $provider ) {
 					if ( ! $discover ) {
