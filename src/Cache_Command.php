@@ -125,9 +125,9 @@ class Cache_Command extends WP_CLI_Command {
 		// @phpstan-ignore argument.type
 		$attr = wp_parse_args( $oembed_args, wp_embed_defaults( $url ) );
 
-		foreach ( $discovers as $discover ) {
-			if ( null !== $discover ) {
-				$attr['discover'] = $discover;
+		foreach ( $discovers as $discover_value ) {
+			if ( null !== $discover_value ) {
+				$attr['discover'] = $discover_value;
 			}
 			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- needed to mimic WP Core behavior. See: \WP_Embed::shortcode.
 			$key_suffix = md5( $url . serialize( $attr ) );
