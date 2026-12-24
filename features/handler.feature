@@ -60,7 +60,7 @@ Feature: Manage embed handlers.
       <?php WP_CLI::add_hook(
           'after_wp_load',
           function () {
-              wp_embed_register_handler( 'my_id', '/regex/', 'callback', 123 );
+              wp_embed_register_handler( 'my_id', '/regex/', '__return_empty_string', 123 );
           }
       );
       """
@@ -81,7 +81,7 @@ Feature: Manage embed handlers.
     When I run `wp --require=embed_register_handler.php embed handler list --format=csv --fields=regex,callback,priority`
     Then STDOUT should contain:
       """
-      /regex/,callback,123
+      /regex/,__return_empty_string,123
       """
 
     # Handlers are sorted by priority
